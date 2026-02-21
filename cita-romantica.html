@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Volver a Elegirnos</title>
+
+  <!-- Precarga de imágenes -->
+  <link rel="preload" as="image" href="foto1.jpeg">
+  <link rel="preload" as="image" href="foto2.jpeg">
+  <link rel="preload" as="image" href="foto3.jpeg">
+  <link rel="preload" as="image" href="foto4.jpeg">
+  <link rel="preload" as="image" href="foto5.jpeg">
+  <link rel="preload" as="image" href="foto6.jpeg">
+  <link rel="preload" as="image" href="foto7.jpeg">
+  <link rel="preload" as="image" href="foto8.jpeg">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #000;
+      animation: fondo 60s infinite;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: -1;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.15em;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #c94f4f;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    #mensaje {
+      margin-top: 25px;
+      font-size: 1.2em;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fondo {
+      0%    { background-image: url('foto1.jpeg'); }
+      12.5% { background-image: url('foto2.jpeg'); }
+      25%   { background-image: url('foto3.jpeg'); }
+      37.5% { background-image: url('foto4.jpeg'); }
+      50%   { background-image: url('foto5.jpeg'); }
+      62.5% { background-image: url('foto6.jpeg'); }
+      75%   { background-image: url('foto7.jpeg'); }
+      87.5% { background-image: url('foto8.jpeg'); }
+      100%  { background-image: url('foto1.jpeg'); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 MÚSICA DE FONDO -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Mi amor ❤️🥺</h1>
+
+    <p>
+      Yo sé que no todo ha sido perfecto 😔.<br>
+      Pero también sé que mi amor hacia usted no se ha terminado ni se terminará.<br>
+      Por eso siempre voy a buscarla una, otra y otra vez, como siempre lo he hecho amor.<br>
+      Esta es una invitación para una cita después de las tutorías:<br>
+      venimos al depa, cocinamos y hablamos de todo esto amor 🥺❤️‍🩹.
+    </p>
+
+    <h1>¿Aceptas amor? 😔❤️</h1>
+
+    <form id="formulario">
+      <input type="hidden" name="respuesta" value="Aceptó la cita ❤️">
+      <input type="hidden" name="mensaje" value="Dijo que sí a la invitación de reconciliación">
+      <button type="submit">Sí acepto 💕</button>
+    </form>
+
+    <div id="mensaje">
+      <p>
+        Siii gracias mi amor ❤️✨<br>
+        La espero el día <b>23-02-2026</b> a las <b>13:00</b><br>
+        en el paradero frente a la UTB.<br>
+        La estaré esperando con ansias amor 🥹❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+  const form = document.getElementById("formulario");
+  const musica = document.getElementById("musica");
+
+  // Volumen al 50%
+  musica.volume = 0.5;
+
+  // La música empieza en la primera interacción
+  document.body.addEventListener("click", () => {
+    musica.play().catch(() => {});
+  }, { once: true });
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("https://formspree.io/f/xjgeawdb", {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(form)
+    });
+
+    document.getElementById("mensaje").style.display = "block";
+    form.querySelector("button").disabled = true;
+  });
+</script>
+
+</body>
+</html>
